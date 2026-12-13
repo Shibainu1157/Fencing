@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fencing Scoreboard | Score, Timer and Priority</title>
+<meta name="description" content="A free fencing scoreboard for practice bouts and mock matches. Score, timer, cards and priority.">
+<meta name="claude:search" content="Fencing scoreboard for practice bouts. Green and red scores, adjustable timer, yellow and red cards, priority draw with a one-minute sudden death. Made for phones and tablets.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#101215;--panel:#1a1d22;--tx:#f1f1ee;--mut:#8b9199;--g:#1fa855;--r:#d8322f;--y:#f2c230;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#101215}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;display:grid;gap:8px;padding:8px;grid-template-areas:"c c" "g r";grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}
+button,select{font:inherit;color:inherit;background:#2a2e35;border:0;border-radius:10px;padding:10px 8px;min-height:44px}
+button:active{filter:brightness(1.3)}
+#G{grid-area:g}#R{grid-area:r}#C{grid-area:c}
+.side{border-radius:16px;display:flex;flex-direction:column;gap:6px;padding:8px;position:relative}
+#G{background:var(--g)}#R{background:var(--r)}
+.score{flex:1;min-width:0;overflow:hidden;font-size:min(34vw,40vh);font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.18);border-radius:12px;min-height:90px}
+.row{display:flex;gap:6px}.row>*{flex:1}
+.side button{background:rgba(0,0,0,.35)}
+.score.two{font-size:min(21vw,30vh)}
+.badge{position:absolute;top:10px;left:12px;font-weight:700;font-size:15px;display:flex;gap:6px}
+.chip{padding:2px 8px;border-radius:6px;color:#111;font-size:13px}
+.yc{background:var(--y)}.rc{background:#fff}.pc{background:#111;color:#fff;border:2px solid #fff}
+#C{background:var(--panel);border-radius:16px;padding:8px;text-align:center}
+#time{font-size:min(22vw,18vh);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;cursor:pointer}
+#time.low{color:var(--y)}#time.run{color:#fff}
+#info{color:var(--mut);font-size:14px;min-height:20px}
+#msg{min-height:26px;font-weight:700;color:var(--y);font-size:17px}
+.adj{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:6px 0}
+.adj button{padding:8px 0;font-size:14px}
+.main{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#go{background:#fff;color:#111;font-weight:800;font-size:30px;grid-column:1/-1;min-height:80px;border-radius:14px}
+#go.on{background:var(--y)}
+.set{display:flex;gap:5px;margin-top:5px}.set>*{flex:1;font-size:14px}
+@media (orientation:landscape){body{grid-template-areas:"g c r";grid-template-columns:1fr 1.15fr 1fr;grid-template-rows:1fr}#time{font-size:min(13vw,26vh)}.score.two{font-size:min(12vw,30vh)}}
+</style>
+</head>
+<body>
+<section class="side" id="G">
+<div class="badge" id="bg"></div>
+<div class="score" id="sg">0</div>
+<div class="row"><button data-a="m" data-s="g">−1</button></div>
+<div class="row"><button data-a="y" data-s="g">Yellow</button><button data-a="c" data-s="g">Red</button></div>
+</section>
+<section id="C">
+<div id="info"></div>
+<div id="time">3:00</div>
+<div class="adj">
+<button data-t="-60000">−1 min</button><button data-t="-10000">−10 s</button><button data-t="-1000">−1 s</button>
+<button data-t="1000">+1 s</button><button data-t="10000">+10 s</button><button data-t="60000">+1 min</button>
+</div>
+<div class="main"><button id="go">Start</button><button id="brk">Break 1:00</button><button id="nxt">Next period</button></div>
+<div class="set"><button id="und">↩ Undo</button><button id="dbl">Double +1/+1</button><select id="pl"><option value="180000">3 min</option><option value="300000">5 min</option><option value="600000">10 min</option></select></div>
+<div id="msg"></div>
+<div class="set">
+<button id="pri">Priority</button>
+<select id="tg"><option value="3">3 pts</option><option value="5">5 pts</option><option value="10">10 pts</option><option value="15" selected>15 pts</option></select>
+<button id="rst">Reset all</button>
+</div>
+</section>
+<section class="side" id="R">
+<div class="badge" id="br"></div>
+<div class="score" id="sr">0</div>
+<div class="row"><button data-a="m" data-s="r">−1</button></div>
+<div class="row"><button data-a="y" data-s="r">Yellow</button><button data-a="c" data-s="r">Red</button></div>
+</section>
+<script>
+var S,last=0,tm=null,ac=null;
+var $=function(i){return document.getElementById(i)};
+function init(){S={g:0,r:0,yg:0,yr:0,cg:0,cr:0,p:1,ms:+$('pl').value,run:false,prio:null,pm:false,done:false,msg:''};stop();draw()}
+function name(s){return s==='g'?'Green':'Red'}
+function opp(s){return s==='g'?'r':'g'}
+function fmt(ms){if(ms<10000){return (Math.ceil(ms/100)/10).toFixed(1)}var s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.3;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+1.2)}catch(e){}if(navigator.vibrate)navigator.vibrate(400)}
+function stop(){S.run=false;if(tm){clearInterval(tm);tm=null}}
+function start(){if(S.done||S.ms<=0)return;S.run=true;S.msg='';last=performance.now();tm=setInterval(tick,50);try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}draw()}
+function tick(){var n=performance.now();S.ms-=n-last;last=n;if(S.ms<=0){S.ms=0;stop();timeUp()}draw()}
+function timeUp(){beep();
+if(S.pm){snap();S.done=true;S.msg=name(S.prio)+' wins (priority)';return}
+if(S.p<3){S.msg='Period '+S.p+' over'}
+else if(S.g===S.r){S.msg='Tied → draw for priority'}
+else{snap();S.done=true;S.msg=name(S.g>S.r?'g':'r')+' wins '+S.g+'-'+S.r}}
+var H=[];function snap(){H.push(JSON.stringify(S));if(H.length>60)H.shift()}
+function score(s,d,ns){if(S.done&&d>0)return;if(!ns)snap();if(d>0)stop();var o=S[s];S[s]=Math.max(0,o+d);
+if(d>0){if(S.pm){stop();S.done=true;S.msg=name(s)+' wins (sudden death)'}
+else if(S[s]>=+$('tg').value){stop();S.done=true;S.msg=name(s)+' wins '+S.g+'-'+S.r}}
+draw()}
+function draw(){
+$('sg').textContent=S.g;$('sr').textContent=S.r;$('sg').className='score'+(S.g>9?' two':'');$('sr').className='score'+(S.r>9?' two':'');
+var t=$('time');t.textContent=fmt(S.ms);t.className=(S.run?'run ':'')+(S.ms<10000&&S.ms>0?'low':'');
+$('go').textContent=S.run?'Stop':'Start';$('go').className=S.run?'on':'';
+$('info').textContent=S.pm?'Priority (1 min, first touch)':'Period '+S.p+' / 3';
+$('msg').textContent=S.msg;
+['g','r'].forEach(function(s){var h='';
+if(S['y'+s])h+='<span class="chip yc">Warning</span>';
+if(S['c'+s])h+='<span class="chip rc">Red ×'+S['c'+s]+'</span>';
+if(S.prio===s)h+='<span class="chip pc">P Priority</span>';
+$('b'+s).innerHTML=h})}
+function adj(d){S.ms=Math.max(0,S.ms+d);if(S.ms>0&&S.done&&!S.pm){}draw()}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+if(b.dataset.t){adj(+b.dataset.t);return}
+var a=b.dataset.a,s=b.dataset.s;
+if(a==='p')score(s,1);
+if(a==='m')score(s,-1);
+if(a==='y'){snap();if(!S['y'+s])stop();S['y'+s]=S['y'+s]?0:1;draw()}
+if(a==='c'){snap();stop();S['c'+s]++;score(opp(s),1,1)}
+});
+$('go').onclick=function(){S.run?(stop(),draw()):start()};
+$('brk').onclick=function(){stop();S.ms=60000;S.msg='Break';draw()};
+$('nxt').onclick=function(){stop();if(S.p<3&&!S.done){S.p++}S.ms=+$('pl').value;S.msg='';draw()};
+$('pri').onclick=function(){stop();S.pm=true;S.done=false;S.ms=60000;S.prio=Math.random()<.5?'g':'r';S.msg='Draw: '+name(S.prio)+' has priority';draw()};
+$('rst').onclick=function(){if($('rst').dataset.arm){$('rst').textContent='Reset all';$('rst').dataset.arm='';init()}else{$('rst').textContent='Tap again';$('rst').dataset.arm='1';setTimeout(function(){$('rst').textContent='Reset all';$('rst').dataset.arm=''},2500)}};
+$('time').onclick=function(){S.run?(stop(),draw()):start()};
+$('pl').onchange=function(){if(!S.run){S.ms=+$('pl').value;draw()}};
+$('und').onclick=function(){if(!H.length)return;var p=JSON.parse(H.pop());['g','r','yg','yr','cg','cr','p','prio','pm','done','msg'].forEach(function(k){S[k]=p[k]});S.msg='Undone';draw()};
+$('dbl').onclick=function(){if(S.done)return;if(S.pm){S.msg='Double touch: continue';draw();return}snap();stop();S.g++;S.r++;var t=+$('tg').value;if(S.g>=t||S.r>=t){stop();S.done=true;S.msg=S.g===S.r?'Tied '+S.g+'-'+S.r+' → priority':name(S.g>S.r?'g':'r')+' wins '+S.g+'-'+S.r}draw()};
+$('sg').onclick=function(){score('g',1)};
+$('sr').onclick=function(){score('r',1)};
+try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}
+init();
+</script>
+</body>
+</html>
