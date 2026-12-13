@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>フェンシング審判機 使い方マニュアル</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--tx:#1d2025;--mut:#5d636b;--ln:#e1e1dc;--g:#1fa855;--r:#d8322f;--y:#f2c230;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#101215;--card:#1a1d22;--tx:#f1f1ee;--mut:#9aa0a8;--ln:#2c3036}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.75;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:24px;margin:8px 0 4px}
+.lead{color:var(--mut);margin:0 0 20px}
+section{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin:14px 0}
+h2{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+h2 b{background:var(--tx);color:var(--bg);border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+p{margin:6px 0}
+ul,ol{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+kbd{background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:1px 8px;font-size:14px;font-family:inherit;white-space:nowrap}
+.g{color:var(--g);font-weight:700}.r{color:var(--r);font-weight:700}
+.note{background:rgba(242,194,48,.18);border-left:4px solid var(--y);padding:8px 12px;border-radius:6px;margin:10px 0;font-size:15px}
+.map{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:6px;margin:10px 0;font-size:13px;text-align:center}
+.map div{border-radius:10px;padding:10px 4px;color:#fff;font-weight:700}
+.map .a{background:var(--g)}.map .c{background:#2a2e35}.map .b{background:var(--r)}
+.map small{display:block;font-weight:400;opacity:.9;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>🤺 フェンシング審判機</h1>
+<p class="lead">使い方マニュアル。模擬試合や練習で、得点とタイマーを管理するアプリです。</p>
+
+<section>
+<h2><b>0</b>アプリの開き方(GitHubで公開)</h2>
+<p>この審判機は、GitHubで公開されたWebページです。インストールは要りません。ブラウザでURLを開くだけで使えます。</p>
+<ol>
+<li>スマホやタブレットの<b>Chrome</b>(iPhoneは<b>Safari</b>)で、公開のURLを開きます。URLは、次の形です。<br><kbd>https://ユーザー名.github.io/リポジトリ名/</kbd></li>
+<li>ファイル名がURLの最後に付くこともあります(例: <kbd>…/fencing-box.html</kbd>)。</li>
+<li>開いたら、すぐに使えます。</li>
+</ol>
+<p><b>ホーム画面に追加する</b>: 毎回URLを入力しなくて済むように、アイコンを作れます。</p>
+<ul>
+<li>Android(Chrome): 右上のメニュー → 「ホーム画面に追加」</li>
+<li>iPhone(Safari): 共有ボタン → 「ホーム画面に追加」</li>
+</ul>
+<p><b>他の人に使ってもらう</b>: URLを送るだけです。得点やタイマーは、開いた人の端末の中だけで動くので、同時に何人が開いても、それぞれ独立した審判機になります。</p>
+<div class="note">最初にページを開くときは、インターネット接続が必要です。試合中に回線が切れても、開いたままなら動きます。ただし、ページを閉じたり更新したりして読み込み直すときは、接続が要ります。会場の電波が弱いときは、先に開いておいてください。</div>
+</section>
+
+<section>
+<h2><b>1</b>画面の見方</h2>
+<p>スマホを横向きにすると、次の並びになります。縦向きでは、タイマーが上、緑と赤が下に並びます。</p>
+<div class="map">
+<div class="a">緑<small>得点・イエロー・レッド</small></div>
+<div class="c">タイマー<small>ボタン類</small></div>
+<div class="b">赤<small>得点・イエロー・レッド</small></div>
+</div>
+<p>画面は、アプリを開いている間、自動では消えません。</p>
+</section>
+
+<section>
+<h2><b>2</b>試合を始める前の設定</h2>
+<ul>
+<li><b>点数</b>: 画面下の選択欄で、3点、5点、10点、15点から選びます。どちらかがその点数になると、試合が終わります。</li>
+<li><b>試合時間</b>: 1ピリオドの長さを、3分、5分、10分から選びます。</li>
+</ul>
+<div class="note">試合中の途中で変えないでください。時間は、タイマーが止まっているときだけ変わります。</div>
+</section>
+
+<section>
+<h2><b>3</b>基本の操作</h2>
+<table>
+<tr><th>やりたいこと</th><th>操作</th></tr>
+<tr><td>得点を入れる</td><td><span class="g">緑</span>または<span class="r">赤</span>の大きな数字をタップ(1点加算)</td></tr>
+<tr><td>得点を1点減らす</td><td><kbd>−1</kbd></td></tr>
+<tr><td>タイマーを動かす/止める</td><td><kbd>スタート</kbd>(動いている間は<kbd>ストップ</kbd>)、またはタイマーの数字をタップ</td></tr>
+<tr><td>間違えたので戻す</td><td><kbd>↩ 取り消し</kbd></td></tr>
+</table>
+<div class="note">得点が入ると、タイマーは自動で止まります。次の攻防を始めるときは、スタートを押してください。−1で点を直すときは止まりません。</div>
+</section>
+
+<section>
+<h2><b>4</b>タイマーの調整</h2>
+<p>タイマーの下に、6つのボタンがあります。</p>
+<ul>
+<li><kbd>−1分</kbd> <kbd>−10秒</kbd> <kbd>−1秒</kbd>: 時間を減らします。</li>
+<li><kbd>+1秒</kbd> <kbd>+10秒</kbd> <kbd>+1分</kbd>: 時間を足します。</li>
+</ul>
+<p>止まっているときも、動いているときも使えます。審判の判断で時間が戻るときなどに使います。残り10秒を切ると、表示が黄色の小数になります。0になると、ブザーが鳴り、スマホが振動します。</p>
+</section>
+
+<section>
+<h2><b>5</b>ピリオドと休憩</h2>
+<ol>
+<li>第1ピリオドが終わると、「第1ピリオド終了」と表示されます。</li>
+<li><kbd>休憩 1:00</kbd>を押すと、1分の休憩タイマーになります。</li>
+<li>休憩が終わったら、<kbd>次のピリオド</kbd>を押します。ピリオドが進み、時間が設定した長さに戻ります。</li>
+</ol>
+<p>ピリオドは、全部で3つです。</p>
+</section>
+
+<section>
+<h2><b>6</b>カード</h2>
+<ul>
+<li><b>イエロー</b>: 警告です。押すと、その選手に「警告」のマークが付き、タイマーが止まります。もう一度押すと、マークが消えます。</li>
+<li><b>レッド</b>: 押すと、相手に1点が入り、その選手に「レッド×回数」のマークが付きます。タイマーも止まります。</li>
+</ul>
+</section>
+
+<section>
+<h2><b>7</b>相打ち(エペ用)</h2>
+<p><kbd>相打ち +1/+1</kbd>を押すと、緑と赤に1点ずつ入ります。タイマーも止まります。</p>
+<p>プライオリティ中に押したときは、点は入らず、そのまま続きます。</p>
+</section>
+
+<section>
+<h2><b>8</b>プライオリティ</h2>
+<p>第3ピリオドが終わって同点のときは、「同点 → プライオリティ抽選へ」と表示されます。</p>
+<ol>
+<li><kbd>プライオリティ</kbd>を押します。緑か赤のどちらかに、優先権がランダムで決まります。優先権のある側には「P 優先権」のマークが付きます。</li>
+<li>タイマーが1分になります。スタートで始めます。</li>
+<li>先に1点取った方が勝ちです。</li>
+<li>1分間どちらも取れなかったときは、優先権のある方が勝ちです。</li>
+</ol>
+</section>
+
+<section>
+<h2><b>9</b>取り消しとリセット</h2>
+<ul>
+<li><b>取り消し</b>: 直前の得点、カード、相打ちを、1つずつ元に戻します。勝敗が決まった後でも、戻せます。時間切れで決まった場合は、タイマーが0:00のままなので、+10秒などで時間を足してください。</li>
+<li><b>全リセット</b>: 得点、カード、ピリオドをすべて最初に戻します。押し間違い防止のため、2回続けてタップします。</li>
+</ul>
+</section>
+
+<section>
+<h2><b>10</b>1試合の流れ(例)</h2>
+<ol>
+<li>点数と試合時間を選ぶ。</li>
+<li><kbd>スタート</kbd>で試合開始。</li>
+<li>得点が入ったら、その色の数字をタップ(タイマーは自動で止まる)。</li>
+<li>再開するときは<kbd>スタート</kbd>。</li>
+<li>ピリオド終了で<kbd>休憩 1:00</kbd>、その後<kbd>次のピリオド</kbd>。</li>
+<li>決着がつくと、画面に「緑の勝ち 15-12」のように表示される。</li>
+<li>次の試合は<kbd>全リセット</kbd>。</li>
+</ol>
+</section>
+
+<section>
+<h2><b>11</b>注意</h2>
+<ul>
+<li>ブラウザを閉じたり、ページを更新したりすると、得点や時間は消えます。試合中は、更新やタブの切り替えに気を付けてください。</li>
+<li>管理者がGitHubでファイルを更新すると、反映まで数分かかることがあります。古い画面のままのときは、ページを更新してください。</li>
+<li>記録は端末の中だけで動き、他の端末とは共有されません。</li>
+<li>音量ボタンやリモコンでの操作はできません。</li>
+<li>ルールは簡易版です。公式試合の記録には使わないでください。</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
