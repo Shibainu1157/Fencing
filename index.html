@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>フェンシング審判機</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="フェンシングの模擬試合や練習で使える、無料の審判機。得点、タイマー、カード、プライオリティをスマホで管理できます。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤺</text></svg>">
+<style>
+:root{--bg:#f5f5f1;--card:#fff;--tx:#16181c;--mut:#5e646c;--ln:#e0e0da;--g:#1fa855;--r:#d8322f;--y:#f2c230;--ink:#101215;--ink-tx:#f1f1ee;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f12;--card:#171a1f;--tx:#f1f1ee;--mut:#9aa0a8;--ln:#2a2e35;--ink:#f1f1ee;--ink-tx:#101215}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.75;font-size:16px;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.logo{font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-left:16px}
+nav a:hover{color:var(--tx)}
+.hero{padding:28px 0 12px;text-align:center}
+.tag{display:inline-block;font-size:13px;color:var(--mut);border:1px solid var(--ln);border-radius:999px;padding:3px 12px;background:var(--card)}
+h1{font-size:clamp(30px,8vw,52px);line-height:1.2;margin:16px 0 12px;letter-spacing:-.01em}
+h1 .g{color:var(--g)}h1 .r{color:var(--r)}
+.lead{color:var(--mut);max-width:34em;margin:0 auto 24px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ink);color:var(--ink-tx)}
+.btn.pri:hover{box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--ln)}
+.btn.sec:hover{border-color:var(--mut)}
+.board{margin:34px auto 8px;max-width:560px;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;background:#101215;border-radius:22px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.board div{border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:14px 4px}
+.board .a{background:var(--g)}.board .b{background:var(--r)}.board .c{background:#1f2329}
+.board b{font-size:clamp(48px,14vw,82px);line-height:1;font-variant-numeric:tabular-nums}
+.board .c b{font-size:clamp(30px,8vw,48px)}
+.board small{font-size:12px;opacity:.85;margin-top:6px}
+.board .c b.run{color:var(--y)}
+h2{font-size:22px;margin:0 0 6px}
+.sec-h{text-align:center;margin:56px 0 20px}
+.sec-h p{margin:0;color:var(--mut)}
+.cards{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:22px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--mut)}
+.card .ic{font-size:34px}
+.card h3{margin:4px 0 0;font-size:20px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card .go{margin-top:10px;font-weight:700}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat div{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px}
+.feat b{display:block;font-size:15px}
+.feat span{color:var(--mut);font-size:13.5px;line-height:1.55;display:block;margin-top:2px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--ink-tx);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.steps b{display:block}
+.steps span{color:var(--mut);font-size:14.5px}
+footer{margin-top:56px;padding:24px 0 36px;border-top:1px solid var(--ln);color:var(--mut);font-size:13.5px;text-align:center}
+@media (min-width:640px){.cards{grid-template-columns:1fr 1fr}.feat{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo">🤺 フェンシング審判機</div>
+<nav><a href="#feature">機能</a><a href="#start">使い方</a></nav>
+</header>
+
+<section class="hero">
+<span class="tag">無料・インストール不要</span>
+<h1><span class="g">緑</span>と<span class="r">赤</span>の勝負を、<br>スマホ1台で。</h1>
+<p class="lead">模擬試合や練習で使える審判機です。得点、タイマー、カード、プライオリティまで、ブラウザで開くだけで使えます。</p>
+<div class="cta">
+<a class="btn pri" href="fencing-box.html">▶ 審判機を開く</a>
+<a class="btn sec" href="fencing-manual.html">📖 使い方マニュアル</a>
+</div>
+<div class="board" aria-hidden="true">
+<div class="a"><b>7</b><small>緑</small></div>
+<div class="c"><b class="run">2:15</b><small>第2ピリオド</small></div>
+<div class="b"><b>5</b><small>赤</small></div>
+</div>
+</section>
+
+<section>
+<div class="sec-h"><h2>はじめる</h2><p>下のどちらかを選んでください</p></div>
+<div class="cards">
+<a class="card" href="fencing-box.html">
+<span class="ic">⏱️</span><h3>審判機</h3>
+<p>得点とタイマーを操作する本体です。試合のときは、こちらを開きます。</p>
+<span class="go">開く →</span>
+</a>
+<a class="card" href="fencing-manual.html">
+<span class="ic">📖</span><h3>使い方マニュアル</h3>
+<p>操作の手順を、画面ごとに説明しています。初めて使うときは、先に読んでください。</p>
+<span class="go">読む →</span>
+</a>
+</div>
+</section>
+
+<section id="feature">
+<div class="sec-h"><h2>主な機能</h2><p>試合に必要なものを、1つの画面に</p></div>
+<div class="feat">
+<div><b>得点</b><span>数字をタップで加点。3、5、10、15点を選べます。</span></div>
+<div><b>タイマー</b><span>−1分から+1分まで、途中で時間を調整できます。</span></div>
+<div><b>自動ストップ</b><span>得点やカードで、タイマーが止まります。</span></div>
+<div><b>カード</b><span>イエローとレッド。レッドは相手に1点です。</span></div>
+<div><b>プライオリティ</b><span>同点のとき、抽選と1分間のサドンデス。</span></div>
+<div><b>取り消し</b><span>押し間違いも、勝敗が決まった後でも戻せます。</span></div>
+</div>
+</section>
+
+<section id="start">
+<div class="sec-h"><h2>3ステップで開始</h2><p>設定やアカウントは要りません</p></div>
+<ol class="steps">
+<li><b>審判機を開く</b><span>このページの「審判機を開く」をタップします。</span></li>
+<li><b>点数と試合時間を選ぶ</b><span>画面の選択欄から、試合に合わせて選びます。</span></li>
+<li><b>スタートを押す</b><span>得点が入ったら、その色の数字をタップします。</span></li>
+</ol>
+<p style="text-align:center;color:var(--mut);font-size:14px;margin-top:16px">ブラウザのメニューから「ホーム画面に追加」すると、次からアイコンで開けます。</p>
+</section>
+
+<footer>
+<p>フェンシング審判機 ・ 簡易ルール版です。公式試合の記録には使わないでください。</p>
+</footer>
+</div>
+</body>
+</html>
