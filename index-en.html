@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fencing Scoreboard | Free Score, Timer and Priority for Practice Bouts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A free fencing scoreboard for practice bouts and mock matches. Green and red scores, adjustable timer, yellow and red cards, double touch and priority. No install needed. Works on your phone.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#101215">
+<link rel="canonical" href="https://shibainu1157.github.io/Fencing/index-en.html">
+<link rel="alternate" hreflang="en" href="https://shibainu1157.github.io/Fencing/index-en.html">
+<link rel="alternate" hreflang="ja" href="https://shibainu1157.github.io/Fencing/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Fencing Scoreboard">
+<meta property="og:title" content="Fencing Scoreboard | Free Score, Timer and Priority">
+<meta property="og:description" content="A free fencing scoreboard for practice bouts. No install needed.">
+<meta property="og:url" content="https://shibainu1157.github.io/Fencing/index-en.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤺</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Fencing Scoreboard","applicationCategory":"SportsApplication","operatingSystem":"Android, iOS, Web","inLanguage":"en","description":"A free fencing scoreboard for practice bouts. Score, timer, cards, double touch and priority.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+:root{--bg:#f5f5f1;--card:#fff;--tx:#16181c;--mut:#5e646c;--ln:#e0e0da;--g:#1fa855;--r:#d8322f;--y:#f2c230;--ink:#101215;--ink-tx:#f1f1ee;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f12;--card:#171a1f;--tx:#f1f1ee;--mut:#9aa0a8;--ln:#2a2e35;--ink:#f1f1ee;--ink-tx:#101215}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.75;font-size:16px;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.logo{font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-left:16px}
+nav a:hover{color:var(--tx)}
+.hero{padding:28px 0 12px;text-align:center}
+.tag{display:inline-block;font-size:13px;color:var(--mut);border:1px solid var(--ln);border-radius:999px;padding:3px 12px;background:var(--card)}
+h1{font-size:clamp(30px,8vw,52px);line-height:1.2;margin:16px 0 12px;letter-spacing:-.01em}
+h1 .g{color:var(--g)}h1 .r{color:var(--r)}
+.lead{color:var(--mut);max-width:34em;margin:0 auto 24px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ink);color:var(--ink-tx)}
+.btn.pri:hover{box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--ln)}
+.btn.sec:hover{border-color:var(--mut)}
+.board{margin:34px auto 8px;max-width:560px;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;background:#101215;border-radius:22px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.board div{border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:14px 4px}
+.board .a{background:var(--g)}.board .b{background:var(--r)}.board .c{background:#1f2329}
+.board b{font-size:clamp(48px,14vw,82px);line-height:1;font-variant-numeric:tabular-nums}
+.board .c b{font-size:clamp(30px,8vw,48px)}
+.board small{font-size:12px;opacity:.85;margin-top:6px}
+.board .c b.run{color:var(--y)}
+h2{font-size:22px;margin:0 0 6px}
+.sec-h{text-align:center;margin:56px 0 20px}
+.sec-h p{margin:0;color:var(--mut)}
+.cards{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:22px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--mut)}
+.card .ic{font-size:34px}
+.card h3{margin:4px 0 0;font-size:20px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card .go{margin-top:10px;font-weight:700}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat div{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px}
+.feat b{display:block;font-size:15px}
+.feat span{color:var(--mut);font-size:13.5px;line-height:1.55;display:block;margin-top:2px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--ink-tx);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.steps b{display:block}
+.steps span{color:var(--mut);font-size:14.5px}
+footer{margin-top:56px;padding:24px 0 36px;border-top:1px solid var(--ln);color:var(--mut);font-size:13.5px;text-align:center}
+details{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 2px;color:var(--mut);font-size:14.5px}
+@media (min-width:640px){.cards{grid-template-columns:1fr 1fr}.feat{grid-template-columns:repeat(3,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+td,th{border-bottom:1px solid var(--ln);padding:10px 12px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td:first-child{font-weight:700;white-space:nowrap}
+kbd{background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:1px 7px;font-size:13.5px;font-family:inherit;white-space:nowrap}
+.note{background:rgba(242,194,48,.18);border-left:4px solid var(--y);padding:10px 14px;border-radius:8px;margin-top:12px;font-size:15px}
+.note p{margin:4px 0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo">🤺 Fencing Scoreboard</div>
+<nav><a href="#guide">Quick guide</a><a href="index.html">日本語</a></nav>
+</header>
+
+<section class="hero">
+<span class="tag">Free · No install</span>
+<h1><span class="g">Green</span> vs <span class="r">Red</span>,<br>on one phone.</h1>
+<p class="lead">A simple scoreboard for practice bouts and mock matches. Score, timer, cards and priority, right in your browser.</p>
+<div class="cta">
+<a class="btn pri" href="fencing-box-en.html">▶ Open the scoreboard</a>
+<a class="btn sec" href="#guide">📖 Quick guide</a>
+</div>
+<div class="board" aria-hidden="true">
+<div class="a"><b>7</b><small>Green</small></div>
+<div class="c"><b class="run">2:15</b><small>Period 2</small></div>
+<div class="b"><b>5</b><small>Red</small></div>
+</div>
+</section>
+
+<section id="guide">
+<div class="sec-h"><h2>Quick guide</h2><p>Everything you need in one page</p></div>
+<ol class="steps">
+<li><b>Set the bout</b><span>Choose the points (3, 5, 10 or 15) and the period length (3, 5 or 10 min).</span></li>
+<li><b>Press Start</b><span>Tap the big Start button, or tap the timer.</span></li>
+<li><b>Tap the score</b><span>Tap the green or red number to add a point. The timer stops by itself.</span></li>
+</ol>
+</section>
+
+<section>
+<div class="sec-h"><h2>Controls</h2></div>
+<table>
+<tr><td>+1 point</td><td>Tap the big green or red number.</td></tr>
+<tr><td>−1 point</td><td>Press <kbd>−1</kbd> to fix a mistake. The timer keeps running.</td></tr>
+<tr><td>Timer</td><td><kbd>Start</kbd> / <kbd>Stop</kbd>. Use <kbd>±1 min</kbd> <kbd>±10 s</kbd> <kbd>±1 s</kbd> to adjust the time, even while it runs.</td></tr>
+<tr><td>Yellow</td><td>Shows a warning badge and stops the timer. Press again to remove it.</td></tr>
+<tr><td>Red</td><td>Gives 1 point to the opponent, shows a red card badge and stops the timer.</td></tr>
+<tr><td>Double +1/+1</td><td>Adds 1 point to both fencers (epee). The timer stops.</td></tr>
+<tr><td>Undo</td><td>Takes back the last point, card or double touch. It also works after a bout has ended.</td></tr>
+<tr><td>Reset all</td><td>Clears everything. Tap twice to confirm.</td></tr>
+</table>
+</section>
+
+<section>
+<div class="sec-h"><h2>Periods and priority</h2></div>
+<table>
+<tr><td>Periods</td><td>A bout has 3 periods. Use <kbd>Break 1:00</kbd>, then <kbd>Next period</kbd>.</td></tr>
+<tr><td>Time is up</td><td>The timer beeps and the phone vibrates. If one fencer leads after period 3, that fencer wins.</td></tr>
+<tr><td>Priority</td><td>If the score is tied after period 3, press <kbd>Priority</kbd>. Green or red is drawn at random and gets the priority mark. The timer is set to 1 minute. The first touch wins. If nobody scores, the fencer with priority wins.</td></tr>
+</table>
+<div class="note">
+<p>This scoreboard uses simplified rules. Please do not use it for official bouts.</p>
+<p>Refreshing or closing the page clears the score. Add the page to your home screen from the browser menu for quick access.</p>
+</div>
+</section>
+
+<footer>
+<p>Fencing Scoreboard · <a href="index.html" style="color:inherit">日本語</a></p>
+</footer>
+</div>
+</body>
+</html>
